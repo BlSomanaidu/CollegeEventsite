@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InnovIT | Quiz</title>
+
+    <!-- Global and quiz styles -->
+    <link rel="stylesheet" href="/css/global.css" />
+    <link rel="stylesheet" href="/css/quiz.css" />
+
+    <style>
+      body {
+        background: #f8fafc;
+        font-family: "Poppins", sans-serif;
+        color: #1f2937;
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+
+      .timer {
+        font-weight: 600;
+        color: #2563eb;
+        margin-bottom: 10px;
+      }
+
+      .error-msg {
+        color: #dc2626;
+        background: #fee2e2;
+        padding: 12px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .submit-btn {
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 24px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background 0.2s ease-in-out;
+      }
+
+      .submit-btn:hover:not(:disabled) {
+        background: #1d4ed8;
+      }
+
+      .submit-btn:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+      }
+
+      .result-msg {
+        font-weight: 600;
+        margin-top: 20px;
+        color: #065f46;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 40px;
+        padding: 20px 0;
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 0.9rem;
+      }
+
+      .loading {
+        text-align: center;
+        color: #6b7280;
+        font-style: italic;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar">
+      <div class="logo">Innov<span class="highlight">IT</span></div>
+      <ul class="nav-links">
+        <li><a href="/events">← Back to Events</a></li>
+      </ul>
+    </nav>
+
+    <main class="container">
+      <h2 id="eventTitle">Loading Quiz...</h2>
+
+      <div id="errorBox" class="error-msg"></div>
+
+      <p id="timer" class="timer"></p>
+
+      <form id="quizForm" class="quiz-container" onsubmit="return false;">
+        <p id="loadingMsg" class="loading">Please wait, loading questions...</p>
+      </form>
+
+      <button id="submitQuiz" class="submit-btn" disabled>Submit Quiz</button>
+
+      <p id="resultMessage" class="result-msg"></p>
+    </main>
+
+    <footer>© 2025 InnovIT | Department of Information Technology</footer>
+
+    <script src="/js/quiz.js"></script>
+  </body>
+</html>
+

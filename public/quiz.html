@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InnovIT | Quiz</title>
+  <link rel="stylesheet" href="../public/style.css" />
+</head>
+<body>
+  <nav>
+    <h1>Innov<span style="color: var(--secondary);">IT</span></h1>
+    <ul>
+      <li><a href="/">Home</a></li>
+      <li><a href="/dashboard">Dashboard</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Quiz Time! 🧩</h2>
+    <p>Remaining Time: <span id="timer">60</span> seconds</p>
+
+    <form id="quizForm">
+      <label>1. What does HTML stand for?</label><br />
+      <input type="radio" name="q1" value="a" /> Hyper Text Markup Language<br />
+      <input type="radio" name="q1" value="b" /> Hyperlinks and Text Markup Language<br /><br />
+
+      <label>2. Which tag is used for JavaScript?</label><br />
+      <input type="radio" name="q2" value="a" /> &lt;script&gt;<br />
+      <input type="radio" name="q2" value="b" /> &lt;javascript&gt;<br /><br />
+
+      <button type="submit">Submit Quiz</button>
+    </form>
+  </div>
+
+  <script>
+    // Simple 60-second quiz timer
+    let timeLeft = 60;
+    const timerElement = document.getElementById("timer");
+    const timer = setInterval(() => {
+      timeLeft--;
+      timerElement.textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        alert("⏰ Time's up! Submitting your quiz...");
+        document.getElementById("quizForm").submit();
+      }
+    }, 1000);
+
+    document.getElementById("quizForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("✅ Quiz submitted successfully!");
+      window.location.href = "/dashboard";
+    });
+  </script>
+</body>
+</html>
