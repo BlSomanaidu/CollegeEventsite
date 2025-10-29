@@ -20,12 +20,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // helpers
   function showSection(sectionKey) {
-    // hide all
-    Object.values(sections).forEach(s => s.style.display = "none");
-    // show requested
+    Object.values(sections).forEach((s) => (s.style.display = "none"));
     if (sections[sectionKey]) sections[sectionKey].style.display = "block";
 
-    // update title
     const titles = {
       dashboard: "Dashboard Overview",
       manageStudents: "Manage Students",
@@ -34,11 +31,11 @@ document.addEventListener("DOMContentLoaded", () => {
     };
     sectionTitle.textContent = titles[sectionKey] || "Dashboard";
 
-    // active link
-    links.forEach(l => l.classList.remove("active"));
-    document.querySelectorAll(`.sidebar-link[data-section="${sectionKey}"]`).forEach(a => a.classList.add("active"));
+    links.forEach((l) => l.classList.remove("active"));
+    document
+      .querySelectorAll(`.sidebar-link[data-section="${sectionKey}"]`)
+      .forEach((a) => a.classList.add("active"));
 
-    // load data on demand
     if (sectionKey === "manageStudents") loadStudents();
     if (sectionKey === "manageEvents") {
       loadEvents();
@@ -47,8 +44,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (sectionKey === "dashboard") loadCounts();
   }
 
-  // attach click handlers to sidebar links
-  links.forEach(link => {
+  // sidebar click handlers
+  links.forEach((link) => {
     link.addEventListener("click", (e) => {
       e.preventDefault();
       const section = link.getAttribute("data-section");
@@ -57,27 +54,30 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // top buttons
-  homeBtn.addEventListener("click", () => { window.location.href = "/"; });
+  homeBtn.addEventListener("click", () => {
+    window.location.href = "/";
+  });
+
   logoutTopBtn.addEventListener("click", async () => {
     await fetch("/api/admin/logout", { method: "POST" });
     window.location.href = "/admin-login";
   });
 
-  // ---------- DATA LOADERS ----------
+  // ---------- DASHBOARD COUNTS ----------
   async function loadCounts() {
     try {
-      // students and events count
-      const [stuRes, evRes, resRes] = await Promise.all([
+      const [stuRes, evRes] = await Promise.all([
         fetch("/api/admin/students"),
         fetch("/api/admin/events"),
-        fetch("/api/admin/events") // placeholder for results count; you can add endpoint later
       ]);
       if (!stuRes.ok || !evRes.ok) throw new Error("Fetch error");
 
       const students = await stuRes.json();
       const events = await evRes.json();
 
-      studentCountEl.textContent = Array.isArray(students) ? students.length : 0;
+      studentCountEl.textContent = Array.isArray(students)
+        ? students.length
+        : 0;
       eventCountEl.textContent = Array.isArray(events) ? events.length : 0;
       resultCountEl.textContent = "—";
     } catch (err) {
@@ -85,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // ---------- STUDENT MANAGEMENT ----------
   async function loadStudents() {
     const tbody = document.getElementById("studentTableBody");
     tbody.innerHTML = "<tr><td colspan='6'>Loading students...</td></tr>";
@@ -97,7 +98,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      tbody.innerHTML = students.map(s => `
+      tbody.innerHTML = students
+        .map(
+          (s) => `
         <tr>
           <td>${escapeHtml(s.rollno)}</td>
           <td>${escapeHtml(s.name)}</td>
@@ -105,21 +108,26 @@ document.addEventListener("DOMContentLoaded", () => {
           <td>${escapeHtml(s.email)}</td>
           <td>${escapeHtml(s.eventDate || "")}</td>
           <td>
-            <button class="btn-primary" data-roll="${s.rollno}" onclick="removeStudent('${s.rollno}')">Remove</button>
+            <button class="btn-primary" onclick="removeStudent('${s.rollno}')">Remove</button>
           </td>
         </tr>
-      `).join("");
+      `
+        )
+        .join("");
     } catch (err) {
       console.error("loadStudents:", err);
-      tbody.innerHTML = "<tr><td colspan='6'>Error loading students (check console)</td></tr>";
+      tbody.innerHTML =
+        "<tr><td colspan='6'>Error loading students (check console)</td></tr>";
     }
   }
 
-  // expose removeStudent to global (simple approach)
-  window.removeStudent = async function(rollno) {
+  window.removeStudent = async function (rollno) {
     if (!confirm(`Delete student ${rollno}?`)) return;
     try {
-      const res = await fetch(`/api/admin/students/${encodeURIComponent(rollno)}`, { method: "DELETE" });
+      const res = await fetch(
+        `/api/admin/students/${encodeURIComponent(rollno)}`,
+        { method: "DELETE" }
+      );
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || "Delete failed");
       alert("Student removed");
@@ -131,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // ---------- EVENT MANAGEMENT ----------
   async function loadEvents() {
     const tbody = document.getElementById("eventsTableBody");
     tbody.innerHTML = "<tr><td colspan='4'>Loading events...</td></tr>";
@@ -142,7 +151,9 @@ document.addEventListener("DOMContentLoaded", () => {
         tbody.innerHTML = "<tr><td colspan='4'>No events found.</td></tr>";
         return;
       }
-      tbody.innerHTML = events.map(ev => `
+      tbody.innerHTML = events
+        .map(
+          (ev) => `
         <tr>
           <td>${escapeHtml(ev.title)}</td>
           <td>${new Date(ev.startTime).toLocaleString()}</td>
@@ -150,34 +161,55 @@ document.addEventListener("DOMContentLoaded", () => {
           <td>
             <button class="btn-primary" onclick="viewEvent('${ev._id}')">View</button>
             <button style="margin-left:8px;" onclick="deleteEvent('${ev._id}')">Delete</button>
-            <button style="margin-left:8px;" onclick="viewResults('${ev._id}')">Results</button>
+            <button style="margin-left:8px;" onclick="goToResults('${ev._id}')">Results</button>
+            <button style="margin-left:8px;" class="btn-publish" onclick="togglePublish('${ev._id}', ${ev.resultsPublished})">
+              ${ev.resultsPublished ? "Unpublish" : "Publish"} Results
+            </button>
           </td>
         </tr>
-      `).join("");
+      `
+        )
+        .join("");
     } catch (err) {
       console.error("loadEvents:", err);
-      tbody.innerHTML = "<tr><td colspan='4'>Error loading events (check console)</td></tr>";
+      tbody.innerHTML =
+        "<tr><td colspan='4'>Error loading events (check console)</td></tr>";
     }
   }
 
-  // helper escaping
-  function escapeHtml(str) {
-    if (!str && str !== 0) return "";
-    return String(str)
-      .replaceAll("&","&amp;")
-      .replaceAll("<","&lt;")
-      .replaceAll(">","&gt;")
-      .replaceAll('"',"&quot;")
-      .replaceAll("'", "&#039;");
-  }
+  // 👉 NEW: navigate to admin-results.html
+  window.goToResults = function (eventId) {
+    window.location.href = `/admin-results.html?eventId=${eventId}`;
+  };
 
-  // expose event actions globally
-  window.viewEvent = function(id) {
-    // open event page for students — if you want, open quiz editor instead
+  // publish/unpublish results
+  window.togglePublish = async function (eventId, currentlyPublished) {
+    const confirmMsg = currentlyPublished
+      ? "Unpublish results for this event?"
+      : "Publish results for this event?";
+    if (!confirm(confirmMsg)) return;
+
+    try {
+      const res = await fetch(`/api/admin/events/${eventId}/publish-results`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ publish: !currentlyPublished }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || "Failed to toggle");
+      alert(data.message || "Status updated");
+      await loadEvents();
+    } catch (err) {
+      console.error("togglePublish:", err);
+      alert("Error updating publish status");
+    }
+  };
+
+  window.viewEvent = function (id) {
     window.open(`/events/${id}`, "_blank");
   };
 
-  window.deleteEvent = async function(id) {
+  window.deleteEvent = async function (id) {
     if (!confirm("Delete event? This will also remove results.")) return;
     try {
       const res = await fetch(`/api/admin/events/${id}`, { method: "DELETE" });
@@ -192,35 +224,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  window.viewResults = async function(eventId) {
-    try {
-      const res = await fetch(`/api/admin/events/${eventId}/results`);
-      if (!res.ok) throw new Error("fetch failed");
-      const results = await res.json();
-      const container = document.getElementById("resultsContainer");
-      container.innerHTML = "<h3>Results</h3>";
-      if (!Array.isArray(results) || results.length === 0) {
-        container.innerHTML += "<p>No submissions yet.</p>";
-        showSection("viewResults");
-        return;
-      }
-      let html = `<div class="table-container"><table><thead><tr><th>Student</th><th>Score</th><th>Max</th><th>Submitted</th></tr></thead><tbody>`;
-      html += results.map(r => `<tr>
-        <td>${escapeHtml(r.studentRoll)}</td>
-        <td>${r.score}</td>
-        <td>${r.maxScore}</td>
-        <td>${new Date(r.submittedAt).toLocaleString()}</td>
-      </tr>`).join("");
-      html += `</tbody></table></div>`;
-      container.innerHTML += html;
-      showSection("viewResults");
-    } catch (err) {
-      console.error("viewResults:", err);
-      alert("Error loading results");
-    }
-  };
-
-  // ---------- CREATE EVENT FORM ----------
+  // ---------- CREATE EVENT ----------
   const createEventForm = document.getElementById("createEventForm");
   const questionsList = document.getElementById("questionsList");
   const addQuestionBtn = document.getElementById("addQuestionBtn");
@@ -234,7 +238,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const idx = questionsList.children.length;
     const wrapper = document.createElement("div");
     wrapper.className = "question-block";
-    wrapper.style = "margin-bottom:12px; padding:10px; background: rgba(255,255,255,0.95); border-radius:10px;";
+    wrapper.style =
+      "margin-bottom:12px; padding:10px; background: rgba(255,255,255,0.95); border-radius:10px;";
     wrapper.innerHTML = `
       <label>Question ${idx + 1}</label>
       <input class="q-text" placeholder="Question text" required />
@@ -247,10 +252,9 @@ document.addEventListener("DOMContentLoaded", () => {
       <button type="button" class="btn-primary remove-q" style="background:#ef4444; margin-top:8px;">Remove Question</button>
     `;
     questionsList.appendChild(wrapper);
-
-    wrapper.querySelector(".remove-q").addEventListener("click", () => {
-      wrapper.remove();
-    });
+    wrapper
+      .querySelector(".remove-q")
+      .addEventListener("click", () => wrapper.remove());
   }
 
   addQuestionBtn.addEventListener("click", addQuestionBlock);
@@ -262,28 +266,38 @@ document.addEventListener("DOMContentLoaded", () => {
         const title = document.getElementById("title").value.trim();
         const description = document.getElementById("description").value.trim();
         const startTime = document.getElementById("startTime").value;
-        const durationMinutes = parseInt(document.getElementById("durationMinutes").value, 10);
+        const durationMinutes = parseInt(
+          document.getElementById("durationMinutes").value,
+          10
+        );
 
-        // collect questions
         const qBlocks = Array.from(questionsList.children);
-        const questions = qBlocks.map(block => {
+        const questions = qBlocks.map((block) => {
           const text = block.querySelector(".q-text").value.trim();
-          const opts = Array.from(block.querySelectorAll(".opt")).map(o => o.value.trim());
-          const correctIndex = parseInt(block.querySelector(".correct").value, 10) - 1;
+          const opts = Array.from(block.querySelectorAll(".opt")).map((o) =>
+            o.value.trim()
+          );
+          const correctIndex =
+            parseInt(block.querySelector(".correct").value, 10) - 1;
           return { text, options: opts, correctIndex };
         });
 
-        const payload = { title, description, startTime, durationMinutes, questions };
+        const payload = {
+          title,
+          description,
+          startTime,
+          durationMinutes,
+          questions,
+        };
         const res = await fetch("/api/admin/events", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || "Create failed");
-        alert("Event created");
+        alert("Event created successfully!");
         createEventForm.reset();
-        // clear questions and add default
         questionsList.innerHTML = "";
         addQuestionBlock();
         loadEvents();
@@ -295,13 +309,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // add a default question block at start
-  function addInitialQuestionIfNeeded() {
-    if (questionsList && questionsList.children.length === 0) addQuestionBlock();
+  // escape HTML utility
+  function escapeHtml(str) {
+    if (!str && str !== 0) return "";
+    return String(str)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
   }
 
-  // initialize
-  addInitialQuestionIfNeeded();
-  showSection("dashboard"); // default
-
+  showSection("dashboard");
 });

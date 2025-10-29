@@ -74,7 +74,7 @@
       <h2>Manage Events</h2>
 
       <div class="section-row" style="display:flex; gap:20px; align-items:flex-start;">
-        <!-- create event form (scrollable inside white card) -->
+        <!-- create event form -->
         <div style="flex:1; min-width:320px;">
           <form id="createEventForm">
             <label for="title">Event Title</label>
@@ -105,7 +105,13 @@
           <div class="table-container" id="eventsTableContainer">
             <table>
               <thead>
-                <tr><th>Title</th><th>Starts</th><th>Duration</th><th>Actions</th></tr>
+                <tr>
+                  <th>Title</th>
+                  <th>Starts</th>
+                  <th>Duration</th>
+                  <th>Published</th>
+                  <th>Actions</th>
+                </tr>
               </thead>
               <tbody id="eventsTableBody"></tbody>
             </table>
@@ -118,13 +124,13 @@
     <section id="viewResults" class="section" style="display:none;">
       <h2>Results</h2>
       <div id="resultsContainer" class="table-container">
-        <p>Use the events table -> "View Results" to see submissions per event.</p>
+        <p>Use the events table → "View Results" to see submissions per event.</p>
       </div>
     </section>
 
   </div>
 
-  <!-- include the JS file -->
+  <!-- include JS file -->
   <script src="/js/admin-dashboard.js"></script>
 </body>
 </html>
