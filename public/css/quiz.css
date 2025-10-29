@@ -1,0 +1,57 @@
+@import url("global.css");
+
+.quiz-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  min-height: calc(100vh - 150px);
+  background: linear-gradient(135deg, #eff6ff, #bfdbfe);
+}
+
+.quiz-box {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  width: 500px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.option {
+  display: block;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.option:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border: none;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  color: white;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.03);
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
+}

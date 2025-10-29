@@ -1,0 +1,162 @@
+/* === Admin Login Page Styling === */
+
+/* Page Background */
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #1b1f3b, #283e51);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar Override */
+.navbar {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-links li a {
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #00bcd4;
+}
+
+/* === Login Container === */
+.login-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* === Card === */
+.login-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  width: 350px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+/* === Heading === */
+.login-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #00bcd4;
+}
+
+/* === Input Fields === */
+.login-card label {
+  display: block;
+  text-align: left;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  color: #cfd8dc;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.4rem;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.95rem;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.15);
+  transition: 0.3s;
+}
+
+.login-card input:focus {
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid #00bcd4;
+}
+
+/* === Button === */
+.login-card button {
+  margin-top: 1.8rem;
+  width: 100%;
+  padding: 0.9rem;
+  background: #00bcd4;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+.login-card button:hover {
+  background: #0097a7;
+  transform: translateY(-2px);
+}
+
+/* === Hint Text === */
+.hint {
+  margin-top: 1.2rem;
+  font-size: 0.85rem;
+  color: #cfd8dc;
+}
+
+/* === Error Message === */
+.error-message {
+  margin-top: 0.8rem;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* === Back to Home === */
+.back-home {
+  margin-top: 1.5rem;
+}
+
+.back-home a {
+  color: #00bcd4;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.back-home a:hover {
+  text-decoration: underline;
+}
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  background: rgba(0, 0, 0, 0.3);
+  color: #bbb;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* === Animation === */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
